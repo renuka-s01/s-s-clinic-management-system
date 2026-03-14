@@ -1,0 +1,176 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: Arial, Helvetica, sans-serif;
+}
+
+
+body{
+    background: #f5f5f5;
+    min-height: 100vh;
+    overflow-y:hidden;
+
+}
+
+/* NAVBAR */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 80px;
+background:#1f637f;
+animation: navSlide 1s ease forwards;
+}
+
+@keyframes navSlide{
+from{
+transform:translateY(-80px);
+opacity:0;
+}
+to{
+transform:translateY(0);
+opacity:1;
+}
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.logo-icon{
+font-size:22px;
+color:white;
+}
+
+.logo-text{
+color:white;
+font-size:24px;
+font-weight:700;
+letter-spacing:1px;
+}
+
+.nav-links{
+display:flex;
+list-style:none;
+gap:40px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:white;
+font-size:16px;
+font-weight:600;
+position:relative;
+transition:0.3s;
+}
+
+.nav-links a::after{
+content:"";
+position:absolute;
+width:0%;
+height:2px;
+background:white;
+left:0;
+bottom:-6px;
+transition:0.4s;
+}
+
+.nav-links a:hover::after{
+width:100%;
+}
+
+.login-btn{
+background:white;
+color:#1f637f !important;
+padding:8px 18px;
+border-radius:6px;
+font-weight:600;
+transition:0.3s;
+}
+
+.login-btn:hover{
+ transform:scale(1.1);   
+background:#e5e5e5;
+}
+
+/* HERO SECTION */
+
+.hero{
+height:100vh;
+background-image:url("../images/home12.png");
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:flex-end;
+padding-right:250px;
+animation: zoomBg 8s infinite alternate;
+}
+
+@keyframes zoomBg{
+from{
+background-size:100%;
+}
+to{
+background-size:110%;
+}
+}
+
+/* CARD */
+
+.hero-content{
+background:#e9e9e9;
+padding:50px;
+width:500px;
+border-radius:10px;
+box-shadow:0px 10px 25px rgba(0,0,0,0.2);
+margin-top: -50px;
+animation: cardFade 1.5s ease;
+}
+
+@keyframes cardFade{
+from{
+opacity:0;
+transform:translateX(120px);
+}
+to{
+opacity:1;
+transform:translateX(0);
+}
+}
+
+.hero-content h1{
+font-size:36px;
+font-weight:800;
+margin-bottom:20px;
+animation: textFade 2s ease;
+}
+
+.line{
+width:70px;
+height:4px;
+background:#4aa3c7;
+margin-bottom:20px;
+}
+
+.hero-content p{
+font-size:18px;
+color:#333;
+line-height:1.6;
+animation: textFade 2.5s ease;
+}
+
+@keyframes textFade{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}

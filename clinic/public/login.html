@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="../style/login.css">
+</head>
+<body>
+    <header>
+    <nav class="navbar">
+
+        <div class="logo">
+            <span class="logo-icon">✚</span>
+            <span class="logo-text">s.s.clinic</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="clinic.html" >Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="testimonials.html">Testimonials</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="login.html" class="login-btn active">Login</a></li>
+        </ul>
+    </nav>
+</header>
+
+
+<section class="login-section">
+
+<div class="login-box">
+
+<h2>Login</h2>
+<p>Access your dashboard</p>
+
+<form onsubmit="loginUser(event)">
+
+<input type="text" id="username" placeholder="Username" required>
+
+<input type="password" id="password" placeholder="Password" required>
+
+<select id="role" required>
+<option value="">Select Role</option>
+<option value="doctor">Doctor</option>
+<option value="receptionist">Receptionist</option>
+</select>
+
+<button type="submit">Login</button>
+
+<p class="register">
+Don't have an account? <a href="registration.html">Register</a>
+</p>
+
+</form>
+
+</div>
+
+
+<script>
+
+function loginUser(event){
+
+event.preventDefault();
+
+// get values
+let username = document.getElementById("username").value;
+let password = document.getElementById("password").value;
+let role = document.getElementById("role").value;
+
+// basic validation
+if(username === "" || password === ""){
+alert("Please enter username and password");
+return;
+}
+
+if(role === ""){
+alert("Please select a role");
+return;
+}
+
+// role based redirection
+if(role === "doctor"){
+
+alert("Doctor Login Successful");
+window.location.href = "doctor-dashboard.html";
+
+}
+
+else if(role === "receptionist"){
+
+alert("Receptionist Login Successful");
+window.location.href = "receptionist-dashboard.html";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testinomials</title>
+    <link rel="stylesheet" href="../style/testimonials.css">
+</head>
+<body>
+    <header>
+    <nav class="navbar">
+
+        <div class="logo">
+            <span class="logo-icon">✚</span>
+            <span class="logo-text">s.s.clinic</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="clinic.html" >Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="testimonials.html" class="active">Testimonials</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="login.html" class="login-btn">Login</a></li>
+        </ul>
+
+    </nav>
+</header>
+
+
+
+<section class="testimonials">
+
+<h1 class="title">TESTIMONIALS</h1>
+<div class="underline"></div>
+
+<div class="testimonial-slider">
+
+    <button class="arrow left" onclick="prevSlide()">&#10094;</button>
+
+
+<div class="slides">
+
+<!-- Slide 1 -->
+<div class="slide active">
+<img src="../images/person1.jpg">
+
+<div class="text">
+<h4>FRONT DESK COORDINATOR</h4>
+<h2>Riya Malhotra</h2>
+
+<p>
+The dashboard gives me a clear view of patient flow and tasks.
+It's simple to use, secure, and keeps our records organized.
+</p>
+
+<div class="stars">★★★★★</div>
+</div>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide">
+<img src="../images/person3.jpg">
+
+<div class="text">
+<h4>CLINIC OPERATIONS MANAGER</h4>
+<h2>Poonam Singh</h2>
+
+<p>
+Staff scheduling used to be chaos. Now shifts, availability, and changes are easy to manage, and we avoid last-minute gaps.
+</p>
+
+<div class="stars">★★★★★</div>
+</div>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide">
+<img src="../images/person.jpg">
+
+<div class="text">
+<h4>Family physician and clinic owner</h4>
+<h2>Vijay Kapoor</h2>
+
+<p>
+We cut down paperwork dramatically. Appointments, notes, and billing are finally in one place, and our front desk runs much smoother.
+</p>
+
+<div class="stars">★★★★★</div>
+</div>
+</div>
+
+</div>
+
+<button class="arrow right" onclick="nextSlide()">&#10095;</button>
+
+</div>
+
+<div class="dots">
+<span onclick="currentSlide(0)"></span>
+<span onclick="currentSlide(1)"></span>
+<span onclick="currentSlide(2)"></span>
+</div>
+
+</section>
+
+<script src="../script/testimonials.js"></script>
+
+
+
+</body>
+</html>

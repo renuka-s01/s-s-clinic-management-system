@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="../style/doctor-dashboard.css">
+</head>
+<body>
+    <header>
+    <nav class="navbar">
+
+        <div class="logo">
+            <span class="logo-icon">✚</span>
+            <span class="logo-text">s.s.clinic</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="clinic.html" class="active">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="testimonials.html">Testimonials</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="login.html" class="login-btn">Login</a></li>
+
+        </ul>
+    </nav>
+
+    <div class="divider"></div>
+
+    
+<header class="topbar">
+
+<h2>Doctor Dashboard</h2>
+
+<button onclick="logout()">Logout</button>
+
+</header>
+
+
+<section class="dashboard">
+
+<h2>Patient Records</h2>
+
+<table>
+
+<thead>
+
+<tr>
+<th>Token</th>
+<th>Name</th>
+<th>Age</th>
+<th>Disease</th>
+<th>Prescription</th>
+<th>Action</th>
+</tr>
+
+</thead>
+
+<tbody id="patientTable">
+
+</tbody>
+
+</table>
+
+
+</section>
+
+
+
+<script  src="../script/dr-dashboard.js"></script>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+import { getDatabase, ref, update, get, onValue } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBF_71tBZX0ZXpjDBTCnlcRB1ZjOafxOMw",
+  authDomain: "clinic-management-system-eb459.firebaseapp.com",
+  projectId: "clinic-management-system-eb459",
+  storageBucket: "clinic-management-system-eb459.firebasestorage.app",
+  messagingSenderId: "697221177074",
+  appId: "1:697221177074:web:59a86d02c4505c4b4cba6b",
+};
+
+const app = initializeApp(firebaseConfig);
+const database = getDatabase(app);
+
+const patientRef = ref(database, "patients");
+
+onValue(patientRef, (snapshot) => {
+  const data = snapshot.val();
+  const table = document.getElementById("patientTable");
+  table.innerHTML = "";
+
+  if (data) {
+    Object.entries(data).forEach(([id, p]) => {
+      table.innerHTML += `
+        <tr>
+          <td>${p.token || "-"}</td>
+          <td>${p.name}</td>
+          <td>${p.age}</td>
+          <td>${p.disease}</td>
+          <td><input type="text" id="pres-${id}" placeholder="Prescription"></td>
+          <td>
+            <select id="status-${id}">
+              <option ${p.status==="Pending"?"selected":""}>Pending</option>
+              <option ${p.status==="Under Treatment"?"selected":""}>Under Treatment</option>
+              <option ${p.status==="Recovered"?"selected":""}>Recovered</option>
+            </select>
+          </td>
+          <td>
+      <button class="history-btn" onclick="viewHistory('${id}')">History</button>
+    </td>
+
+   <td>
+       <button class="save-btn" onclick="savePrescription('${id}')">Save</button>
+    </td>
+        </tr>
+      `;
+    });
+  }
+});
+
+
+
+
+window.logout = function() {
+  window.location.href = "login.html";
+};
+
+
+</script>
+
+</body>
+</html>

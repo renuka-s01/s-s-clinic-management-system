@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="../style/receptionist-dashboard.css">
+</head>
+<body>
+    <header>
+    <nav class="navbar">
+
+        <div class="logo">
+            <span class="logo-icon">✚</span>
+            <span class="logo-text">s.s.clinic</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="clinic.html" class="active">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="testimonials.html">Testimonials</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="login.html" class="login-btn">Login</a></li>
+
+        </ul>
+    </nav>
+
+        <div class="divider"></div>
+
+
+<header class="topbar">
+
+<h2>Receptionist Dashboard</h2>
+
+<button onclick="logout()">Logout</button>
+
+</header>
+
+<section class="dashboard">
+
+<h3>Add Patient</h3>
+
+<div class="form-box">
+
+<input type="text" id="name" placeholder="Patient Name">
+
+<input type="number" id="age" placeholder="Age">
+
+<input type="text" id="disease" placeholder="Disease">
+
+<button onclick="addPatient()">Add Patient</button>
+
+</div>
+
+<h3>Patient List</h3>
+
+<table>
+
+<thead>
+<tr>
+<th>Token</th>
+<th>Name</th>
+<th>Age</th>
+<th>Disease</th>
+<th>Bill</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="patientTable">
+
+</tbody>
+
+</table>
+
+</section>
+
+<script src="../script/rec-dashboard.js"></script>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBF_71tBZX0ZXpjDBTCnlcRB1ZjOafxOMw",
+  authDomain: "clinic-management-system-eb459.firebaseapp.com",
+  projectId: "clinic-management-system-eb459",
+  storageBucket: "clinic-management-system-eb459.firebasestorage.app",
+  messagingSenderId: "697221177074",
+  appId: "1:697221177074:web:59a86d02c4505c4b4cba6b",
+  measurementId: "G-H0PY1GH1X2"
+};
+
+const app = initializeApp(firebaseConfig);
+const database = getDatabase(app);
+
+</script>
+
+
+</body>
+</html>
