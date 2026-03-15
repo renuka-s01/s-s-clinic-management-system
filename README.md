@@ -66,7 +66,6 @@ The project uses Firebase Realtime Database to store patient information and pre
 
 Project Link:
 https://github.com/renuka-s01/s-s-clinic-management-system
-file:///C:/Users/Renuka/OneDrive/Desktop/unifiedmentor/clinic/public/clinic.html
 
 ## Author
 
